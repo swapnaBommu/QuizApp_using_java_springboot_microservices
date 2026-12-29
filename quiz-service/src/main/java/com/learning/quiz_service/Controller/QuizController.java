@@ -1,9 +1,9 @@
-package com.learning.quizzApp.Controller;
+package com.learning.quiz_service.Controller;
 
-import com.learning.quizzApp.model.Question;
-import com.learning.quizzApp.model.QuestionWrapper;
-import com.learning.quizzApp.model.Response;
-import com.learning.quizzApp.services.QuizService;
+import com.learning.quiz_service.model.QuestionWrapper;
+import com.learning.quiz_service.model.QuizDto;
+import com.learning.quiz_service.model.Response;
+import com.learning.quiz_service.services.QuizService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,12 +18,9 @@ public class QuizController {
 
 
     @PostMapping("/create")
-    public ResponseEntity<String> createQuiz(
-            @RequestParam String category,
-            @RequestParam int noOfQuestions,
-            @RequestParam String title){
+    public ResponseEntity<String> createQuiz(@RequestBody QuizDto quizDto){
 
-        return quizService.createQuiz(category,noOfQuestions,title);
+        return quizService.createQuiz(quizDto.getCategory(), quizDto.getNumOfQuestions(), quizDto.getTitle());
 
     }
 

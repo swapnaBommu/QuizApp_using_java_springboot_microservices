@@ -1,15 +1,14 @@
-package com.learning.quizzApp.model;
-
-import jakarta.persistence.Entity;
-
+package com.learning.quiz_service.model;
 
 import jakarta.persistence.*;
+import jakarta.persistence.Entity;
 import lombok.Data;
 
 import java.util.List;
 
 @Entity
 @Data
+@Table(name = "quiz")
 public class Quiz {
 
     @Id
@@ -17,8 +16,8 @@ public class Quiz {
     private Integer id;
     private String title;
 
-    @ManyToMany
-    private List<Question> questions;
+    @ElementCollection
+    private List<Integer> questionIds;
 
     public Quiz(){
 
