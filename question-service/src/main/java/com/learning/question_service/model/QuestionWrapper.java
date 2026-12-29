@@ -1,4 +1,4 @@
-package com.learning.quizzApp.model;
+package com.learning.question_service.model;
 
 import lombok.Data;
 
@@ -20,4 +20,5 @@ public class QuestionWrapper {
         this.option3 = option3;
         this.option4 = option4;
     }
+    public QuestionWrapper(){}
 }

@@ -1,6 +1,6 @@
-package com.learning.quizzApp.Dao;
+package com.learning.question_service.Dao;
 
-import com.learning.quizzApp.model.Question;
+import com.learning.question_service.model.Question;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -13,9 +13,9 @@ public interface QuestionDao extends JpaRepository<Question, Integer> {
 
     List<Question> findByCategory(String category);
 
-    @Query(value = "SELECT * FROM question q WHERE q.category = :category ORDER BY RANDOM() LIMIT :noOfQuestions",
+    @Query(value = "SELECT q.id FROM question q WHERE q.category = :category ORDER BY RANDOM() LIMIT :noOfQuestions",
             nativeQuery = true)
-    List<Question> getRandomQuestionsByCategory(
+    List<Integer> getRandomQuestionsByCategory(
             @Param("category") String category,
             @Param("noOfQuestions") int noOfQuestions
     );

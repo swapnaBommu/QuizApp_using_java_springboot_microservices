@@ -1,8 +1,10 @@
-package com.learning.quizzApp.Controller;
+package com.learning.question_service.Controller;
 
-import com.learning.quizzApp.model.Question;
-import com.learning.quizzApp.services.QuestionService;
-import jakarta.validation.Valid;
+
+import com.learning.question_service.model.Question;
+import com.learning.question_service.model.QuestionWrapper;
+import com.learning.question_service.model.Response;
+import com.learning.question_service.services.QuestionService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -22,7 +24,7 @@ public class QuestionController {
 
     @PostMapping("/add")
     public ResponseEntity<?> addQuestion(
-            @Valid @RequestBody Question question) {
+            @RequestBody Question question) {
 
         return ResponseEntity.ok(
                 questionService.addQuestion(question)
@@ -35,7 +37,7 @@ public class QuestionController {
     }
 
     @PutMapping("/update/{id}")
-    public ResponseEntity<String> updateQuestion(@PathVariable int id, @Valid @RequestBody Question question) {
+    public ResponseEntity<String> updateQuestion(@PathVariable int id, @RequestBody Question question) {
 
         return ResponseEntity.ok(
                 questionService.updateQuestion(id, question)
@@ -45,5 +47,23 @@ public class QuestionController {
     @DeleteMapping("/delete/{id}")
     public Void deleteQuestion(@PathVariable int id){
         return questionService.deleteQuestion(id);
+    }
+
+
+    @GetMapping("/generate")
+    public ResponseEntity<List<Integer>> getQuestionsForQuiz(
+            @RequestParam String category, @RequestParam Integer numOfQuestions){
+        return questionService.getQuestionsForQuiz(category,numOfQuestions);
+    }
+
+    @PostMapping("/getQuestions")
+    public ResponseEntity<List<QuestionWrapper>> getQuestionsFromId(@RequestBody List<Integer> questionIds){
+        return questionService.getQuestionsFromId(questionIds);
+    }
+
+
+    @PostMapping("/getScore")
+    public ResponseEntity<Integer> getScore(@RequestBody List<Response> responses){
+        return questionService.getScore(responses);
     }
 }
